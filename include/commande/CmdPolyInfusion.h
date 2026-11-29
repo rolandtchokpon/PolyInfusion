@@ -1,5 +1,7 @@
 #pragma once
 
+#include <functional>
+#include <map>
 #include <memory>
 #include <string>
 #include "Commande.h"
@@ -13,8 +15,18 @@ namespace CMD
     class CmdPolyInfusion : public Commande
     {
     public:
+        // Fonction qui crée la fabrique d'un modèle.
+        using CreateurFabrique = std::function<std::unique_ptr<Fabrique::FabriqueSysteme>()>;
+
         explicit CmdPolyInfusion(const std::string &modele);
         ~CmdPolyInfusion();
+
+        // Enregistre un modèle : ajouter un modèle = enregistrer sa fabrique,
+        // sans modifier la logique de creerFabrique().
+        static void enregistrerModele(const std::string &modele, CreateurFabrique createur);
+
+        // Liste des modèles connus, sous la forme « compact|pro ».
+        static std::string modelesDisponibles();
 
         // Détermine la fabrique à utiliser selon le modèle ; lance std::invalid_argument si le modèle est inconnu.
         std::unique_ptr<Fabrique::FabriqueSysteme> creerFabrique() const;
@@ -26,6 +38,9 @@ namespace CMD
         virtual void executer(Machine::Systeme *sys) override;
 
     private:
+        // Registre modèle -> créateur de fabrique (initialisé à la première utilisation).
+        static std::map<std::string, CreateurFabrique> &registre();
+
         std::string modele_;
     };
 
