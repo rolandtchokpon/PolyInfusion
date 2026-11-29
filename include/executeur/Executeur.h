@@ -4,6 +4,7 @@
 #include "../console/Instruction.h"
 #include "HistoriqueCMD.h"
 #include "RegistreRoutines.h"
+#include "../commande/CmdPolyInfusion.h"
 
 namespace Execution
 {

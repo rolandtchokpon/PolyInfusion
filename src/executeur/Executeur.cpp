@@ -124,6 +124,8 @@ namespace Execution
             }
             return std::make_shared<CMD::CmdApercu>(routine);
         }
+        case Console::TypeInstruction::PolyInfusion:
+            return std::make_shared<CMD::CmdPolyInfusion>(inst.modele);
         default:
             return nullptr;
         }

@@ -103,10 +103,6 @@ namespace Console
 
         const Mot mot = lireMot(mots.front());
 
-        if (mot == Mot::PolyInfusion && demarree_)
-        {
-            return invalide("la machine est déjà démarrée.");
-        }
         if (mot != Mot::PolyInfusion && mot != Mot::Inconnu && !demarree_)
         {
             return invalide("la machine n’est pas démarrée. Entrez PolyInfusion <compact|pro>.");
